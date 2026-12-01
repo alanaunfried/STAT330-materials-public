@@ -1,0 +1,100 @@
+---
+title: "STAT 330: Scatterplots and Correlation in R"
+author: "Alana Unfried"
+format:
+  html:
+    embed-resources: true
+execute: 
+  warning: false
+  echo: true
+  error: false
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+
+#This particular code chunk has "include: false" which with override the global option "echo: true" and hide this chunk in the rendered file
+#echo: true in the YAML means the file will show code and output when it is rendered 
+
+
+#load packages that we will use in this file
+
+#mosaic allows us to work with data more easily, including ggformula for graphics
+library(mosaic)
+
+```
+
+# Read in the Data
+
+We will create the data within R, instead of reading from an external file. 
+
+```{r}
+#| label: data
+
+# data vector for shellweight
+shellweight <- c(3.3, 4.1, 2.6, 3.1, 2.2, 4.0, 3.5, 3.6, 3.1, 3.0)
+
+# set up the vector for edibleweight
+edibleweight <- c(2.4, 2.8, 1.7, 2.2, 1.4, 2.6, 2.4, 2.3, 2.1, 2.0)
+
+#combine the 2 vectors into a data set
+peanut_data <- data.frame(shellweight, edibleweight)
+
+#reminder: use the head() function to preview the first couple rows of the data set
+head(peanut_data)
+
+```
+
+# Scatterplots
+
+See several different ways to create scatterplots in R. Which do you prefer?
+
+```{r}
+#| label: scatterplots
+
+#base R uses the plot function to create graphs. These plots are basic, but do the job. Note that we are not referencing the data frame, but instead referencing the vectors directly. 
+plot(shellweight,edibleweight, main="My Scatterplot", xlab="Weight with Shell", ylab="Edible Weight")
+
+#We could also reference the data frame, if we did not have the varaibles saved as separate vectors
+plot(peanut_data$shellweight,peanut_data$edibleweight, main="My Scatterplot", xlab="Weight with Shell", ylab="Edible Weight")
+
+#ggformula is a simple way to use the ggplot package to make plots. 
+#the library function opens a package for us to use
+#ggformula helps create graphics easily
+#note this is technically loaded automatically with the mosaic package
+library(ggformula)
+
+#create a scatterplot of edible weight and shell weight; gf_point is a function in the ggformula package
+gf_point(edibleweight~shellweight, data=peanut_data) +
+  ggtitle("gf_point scatterplot") +
+  xlab("Weight with Shell") + 
+  ylab("Edible Weight")
+
+#ggplot2 is a more advanced graphics package that is highly customizable. IT takes more work to learn the basics. 
+#the plot created below should look identical to the gf_point plot
+library(ggplot2)
+ggplot(peanut_data, aes(x=shellweight, y=edibleweight)) +
+  geom_point() +  
+  labs(title = "ggplot scatterplot",
+       x = "Weight with Shell",
+       y = "Edible Weight")
+
+```
+
+# Correlation
+
+```{r}
+# base R has a correlation function built in
+cor(shellweight, edibleweight)
+
+#correlation using the cor function from the mosaic package
+cor(shellweight ~ edibleweight, data = peanut_data)
+ 
+# you can also use cor.test to test the hypothesis that the correlation is zero, similar to SAS
+cor.test(shellweight, edibleweight)
+
+
+```
+
