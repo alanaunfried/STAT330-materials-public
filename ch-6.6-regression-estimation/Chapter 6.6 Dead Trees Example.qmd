@@ -1,0 +1,96 @@
+---
+title: "Chapter 6.6 Regression Estimation Example - Dead Trees"
+author: "Alana Unfried"
+format:
+  html:
+    embed-resources: true
+execute: 
+  warning: false
+  echo: true
+  error: false
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+
+#This particular code chunk has "include: false" which with override the global option "echo: true" and hide this chunk in the rendered file
+#echo: true in the YAML means the file will show code and output when it is rendered 
+
+#the readr package has helpful functions for loading data
+library(readr)
+#mosaic package makes some functions more user-friendly for Intro Stat topics
+library(mosaic)
+#ggformula package is for graphics
+library(ggformula)
+
+```
+
+
+# Read in the Data
+
+Read in the Dead Trees data from a .csv file 
+
+```{r}
+#| label: data
+
+#read_csv function is from the readr package
+dead_trees <- read_csv("Dead Trees.csv")
+
+#reminder: use the head() function to preview the first couple rows of the data set
+head(dead_trees)
+```
+
+# Summary Statistics
+
+```{r}
+#| label: summary
+
+#from the mosaic package, give summary statistics for a numeric variable including mean, sample size, and standard deviation
+df_stats(~field_counts, data=dead_trees)
+df_stats(~photo_counts, data=dead_trees)
+
+```
+
+
+# Correlation and Scatterplots
+
+```{r}
+#| label: cor
+
+#correlation using the cor function from the mosaic package
+cor(field_counts ~ photo_counts, data = dead_trees)
+
+#scatterplot of field counts(y) by photo_counts (x)
+gf_point(field_counts~photo_counts, data=dead_trees,
+         title = "Scatterplot of Field Counts vs Photo Counts",
+         xlab = "Photo Counts",
+         ylab = "Field Counts")
+```
+# Regression
+
+```{r}
+#| label: regression
+
+#regression between photo and field counts
+model_trees <- lm(field_counts ~ photo_counts, data = dead_trees)
+
+#coef or summary functions will give you the slope and intercept parameter estimates
+coef(model_trees)
+summary(model_trees)
+
+#The anova function gives the MSE (or MS Residual)
+anova(model_trees)
+
+#add the regression line to the scatterplot
+#the "pipe" function |> means "and then" do the next thing
+gf_point(field_counts~photo_counts, data=dead_trees,
+         title = "Scatterplot of Field Counts vs Photo Counts",
+         xlab = "Photo Counts",
+         ylab = "Field Counts") |>  
+  gf_lm() #this code adds the regression line
+```
+
+
+When you finish, make sure to render your file to see all your code and output together! 

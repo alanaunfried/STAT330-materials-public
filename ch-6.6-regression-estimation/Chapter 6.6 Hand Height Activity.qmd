@@ -1,0 +1,90 @@
+---
+title: "Chapter 6.6 Regression Estimation Activity - Hand Height"
+author: "Alana Unfried"
+format:
+  html:
+    embed-resources: true
+execute: 
+  warning: false
+  echo: true
+  error: false
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+
+#the readr package has helpful functions for loading data
+library(readr)
+#mosaic package makes some functions more user-friendly for Intro Stat topics
+library(mosaic)
+#ggformula package is for graphics
+library(ggformula)
+
+```
+
+
+# Read in the Data
+
+Read in the Dead Trees data from a .csv file 
+
+```{r}
+#| label: data
+
+#read_csv function is from the readr package
+hand_height <- read_csv("Hand Height.csv")
+
+#reminder: use the head() function to preview the first couple rows of the data set
+head(hand_height)
+```
+
+# Summary Statistics
+
+```{r}
+#| label: summary
+
+#from the mosaic package, give summary statistics for a numeric variable including mean, sample size, and standard deviation
+df_stats(~hand, data=hand_height)
+df_stats(~height, data=hand_height)
+
+```
+
+
+# Correlation and Scatterplots
+
+```{r}
+#| label: cor
+
+#Question 3: Create a scatterplot and calculate the correlation
+
+
+
+#Question 6: Scatterplot that shows the origin
+gf_point(hand~height, data=hand_height) + 
+  xlim(0,80) +
+  ylim(0, 9)
+```
+# Regression
+
+```{r}
+#| label: regression
+
+#Question 7 for Ratio Estimation
+#Forcing the intercept of the regression model to be zero
+model_hand_noint <- lm(hand ~ 0 + height, data = hand_height)
+summary(model_hand_noint)
+
+#Question 8 for Regression estimation
+#Include an intercept
+model_hand <- lm(hand ~ height, data = hand_height)
+
+#use the summary function to get slope and intercept estimates. Could also use to coef function
+
+
+#Question 9 use the anova function to get the Mean Squared Error
+
+```
+
+
+When you finish, make sure to render your file to see all your code and output together! 
